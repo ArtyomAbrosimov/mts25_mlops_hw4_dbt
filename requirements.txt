@@ -1,0 +1,5 @@
+dbt-core==1.8.0
+dbt-clickhouse==1.8.0
+sqlfluff==3.0.0
+pandas>=1.5.0
+clickhouse-driver>=0.2.0

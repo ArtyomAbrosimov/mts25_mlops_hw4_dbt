@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: "Очищенные и нормализованные транзакции"
+    columns:
+      - name: transaction_time
+        description: "Время транзакции"
+        tests:
+          - not_null
+      - name: merch
+        description: "Мерчант"
+      - name: cat_id
+        description: "Категория (14 значений)"
+      - name: amount
+        description: "Сумма транзакции"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+      - name: name_1
+        description: "Имя клиента"
+      - name: name_2
+        description: "Фамилия клиента"
+      - name: gender
+        description: "Пол (M/F)"
+      - name: street
+        description: "Улица"
+      - name: one_city
+        description: "Город"
+      - name: us_state
+        description: "Штат США (50 штатов)"
+      - name: post_code
+        description: "Почтовый индекс"
+      - name: lat
+        description: "Широта клиента"
+      - name: lon
+        description: "Долгота клиента"
+      - name: population_city
+        description: "Население города"
+      - name: jobs
+        description: "Работа"
+      - name: merchant_lat
+        description: "Широта мерчанта"
+      - name: merchant_lon
+        description: "Долгота мерчанта"
+      - name: target
+        description: "Признак фрода"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [ 0, 1 ]
+      - name: amount_bucket
+        description: "Сегмент суммы транзакции"
+
+#unit_tests:
+#  - name: test_amount_bucket
+#    description: "Тест макроса сегментации"
+#    model: stg_transactions
+#    given:
+#      - input: source('transactions_db', 'transactions')
+#        rows:
+#          - { amount: 5 }
+#          - { amount: 25 }
+#          - { amount: 75 }
+#          - { amount: 150 }
+#          - { amount: 300 }
+#          - { amount: 600 }
+#    expect:
+#      rows:
+#        - { amount: 5, amount_bucket: '0-10' }
+#        - { amount: 25, amount_bucket: '10-50' }
+#        - { amount: 75, amount_bucket: '50-100' }
+#        - { amount: 150, amount_bucket: '100-200' }
+#        - { amount: 300, amount_bucket: '200-500' }
+#        - { amount: 600, amount_bucket: '500+' }

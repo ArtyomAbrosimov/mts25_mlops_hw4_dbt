@@ -1,0 +1,104 @@
+[0m17:59:42  Running with dbt=1.8.0
+[0m17:59:42  Registered adapter: clickhouse=1.8.0
+[0m17:59:42  Found 7 models, 32 data tests, 1 source, 807 macros
+[0m17:59:42  
+[0m17:59:42  Concurrency: 1 threads (target='dev')
+[0m17:59:42  
+[0m17:59:42  1 of 7 START sql view model `transactions_db`.`stg_transactions` ............... [RUN]
+[0m17:59:42  1 of 7 OK created sql view model `transactions_db`.`stg_transactions` .......... [[32mOK[0m in 0.05s]
+[0m17:59:42  2 of 7 START sql table model `transactions_db`.`mart_customer_risk_profile` .... [RUN]
+[0m17:59:43  2 of 7 OK created sql table model `transactions_db`.`mart_customer_risk_profile`  [[32mOK[0m in 0.25s]
+[0m17:59:43  3 of 7 START sql table model `transactions_db`.`mart_daily_state_metrics` ...... [RUN]
+[0m17:59:43  3 of 7 OK created sql table model `transactions_db`.`mart_daily_state_metrics` . [[32mOK[0m in 0.26s]
+[0m17:59:43  4 of 7 START sql table model `transactions_db`.`mart_fraud_by_category` ........ [RUN]
+[0m17:59:43  4 of 7 OK created sql table model `transactions_db`.`mart_fraud_by_category` ... [[32mOK[0m in 0.07s]
+[0m17:59:43  5 of 7 START sql table model `transactions_db`.`mart_fraud_by_state` ........... [RUN]
+[0m17:59:43  5 of 7 OK created sql table model `transactions_db`.`mart_fraud_by_state` ...... [[32mOK[0m in 0.37s]
+[0m17:59:43  6 of 7 START sql table model `transactions_db`.`mart_hourly_fraud_pattern` ..... [RUN]
+[0m17:59:43  6 of 7 OK created sql table model `transactions_db`.`mart_hourly_fraud_pattern`  [[32mOK[0m in 0.10s]
+[0m17:59:43  7 of 7 START sql table model `transactions_db`.`mart_merchant_analytics` ....... [RUN]
+[0m17:59:44  7 of 7 OK created sql table model `transactions_db`.`mart_merchant_analytics` .. [[32mOK[0m in 0.43s]
+[0m17:59:44  
+[0m17:59:44  Finished running 1 view model, 6 table models in 0 hours 0 minutes and 1.75 seconds (1.75s).
+[0m17:59:44  
+[0m17:59:44  [32mCompleted successfully[0m
+[0m17:59:44  
+[0m17:59:44  Done. PASS=7 WARN=0 ERROR=0 SKIP=0 TOTAL=7
+docker-compose run --rm dbt-runner dbt test --exclude tag:temp
+[0m17:59:50  Running with dbt=1.8.0
+[0m17:59:50  Registered adapter: clickhouse=1.8.0
+[0m17:59:50  Found 7 models, 32 data tests, 1 source, 807 macros
+[0m17:59:50  The selection criterion 'tag:temp' does not match any enabled nodes
+[0m17:59:50  
+[0m17:59:50  Concurrency: 1 threads (target='dev')
+[0m17:59:50  
+[0m17:59:50  1 of 32 START test accepted_values_mart_customer_risk_profile_risk_segment__HIGH__MEDIUM__LOW  [RUN]
+[0m17:59:51  1 of 32 PASS accepted_values_mart_customer_risk_profile_risk_segment__HIGH__MEDIUM__LOW  [[32mPASS[0m in 0.03s]
+[0m17:59:51  2 of 32 START test accepted_values_mart_hourly_fraud_pattern_day_name__Monday__Tuesday__Wednesday__Thursday__Friday__Saturday__Sunday  [RUN]
+[0m17:59:51  2 of 32 PASS accepted_values_mart_hourly_fraud_pattern_day_name__Monday__Tuesday__Wednesday__Thursday__Friday__Saturday__Sunday  [[32mPASS[0m in 0.02s]
+[0m17:59:51  3 of 32 START test accepted_values_mart_hourly_fraud_pattern_risk_level__HIGH_RISK__NORMAL  [RUN]
+[0m17:59:51  3 of 32 PASS accepted_values_mart_hourly_fraud_pattern_risk_level__HIGH_RISK__NORMAL  [[32mPASS[0m in 0.01s]
+[0m17:59:51  4 of 32 START test accepted_values_mart_merchant_analytics_risk_flag__HIGH_RISK__MEDIUM_RISK__LOW_RISK  [RUN]
+[0m17:59:51  4 of 32 PASS accepted_values_mart_merchant_analytics_risk_flag__HIGH_RISK__MEDIUM_RISK__LOW_RISK  [[32mPASS[0m in 0.01s]
+[0m17:59:51  5 of 32 START test accepted_values_mart_merchant_analytics_suspicious_flag__SUSPICIOUS__NORMAL  [RUN]
+[0m17:59:51  5 of 32 PASS accepted_values_mart_merchant_analytics_suspicious_flag__SUSPICIOUS__NORMAL  [[32mPASS[0m in 0.01s]
+[0m17:59:51  6 of 32 START test accepted_values_stg_transactions_target__0__1 ............... [RUN]
+[0m17:59:51  6 of 32 PASS accepted_values_stg_transactions_target__0__1 ..................... [[32mPASS[0m in 0.01s]
+[0m17:59:51  7 of 32 START test assert_fraud_rate_bounds .................................... [RUN]
+[0m17:59:51  7 of 32 PASS assert_fraud_rate_bounds .......................................... [[32mPASS[0m in 0.01s]
+[0m17:59:51  8 of 32 START test assert_no_negative_amounts .................................. [RUN]
+[0m17:59:51  8 of 32 PASS assert_no_negative_amounts ........................................ [[32mPASS[0m in 0.03s]
+[0m17:59:51  9 of 32 START test assert_risk_segments_valid .................................. [RUN]
+[0m17:59:51  9 of 32 PASS assert_risk_segments_valid ........................................ [[32mPASS[0m in 0.01s]
+[0m17:59:51  10 of 32 START test dbt_expectations_expect_column_values_to_be_between_mart_customer_risk_profile_fraud_rate__100__0  [RUN]
+[0m17:59:51  10 of 32 PASS dbt_expectations_expect_column_values_to_be_between_mart_customer_risk_profile_fraud_rate__100__0  [[32mPASS[0m in 0.02s]
+[0m17:59:51  11 of 32 START test dbt_expectations_expect_column_values_to_be_between_mart_daily_state_metrics_total_amount__0  [RUN]
+[0m17:59:51  11 of 32 PASS dbt_expectations_expect_column_values_to_be_between_mart_daily_state_metrics_total_amount__0  [[32mPASS[0m in 0.01s]
+[0m17:59:51  12 of 32 START test dbt_expectations_expect_column_values_to_be_between_mart_daily_state_metrics_transaction_count__0  [RUN]
+[0m17:59:51  12 of 32 PASS dbt_expectations_expect_column_values_to_be_between_mart_daily_state_metrics_transaction_count__0  [[32mPASS[0m in 0.01s]
+[0m17:59:51  13 of 32 START test dbt_expectations_expect_column_values_to_be_between_mart_fraud_by_category_fraud_count__0  [RUN]
+[0m17:59:51  13 of 32 PASS dbt_expectations_expect_column_values_to_be_between_mart_fraud_by_category_fraud_count__0  [[32mPASS[0m in 0.01s]
+[0m17:59:51  14 of 32 START test dbt_expectations_expect_column_values_to_be_between_mart_fraud_by_category_fraud_rate__100__0  [RUN]
+[0m17:59:51  14 of 32 PASS dbt_expectations_expect_column_values_to_be_between_mart_fraud_by_category_fraud_rate__100__0  [[32mPASS[0m in 0.01s]
+[0m17:59:51  15 of 32 START test dbt_expectations_expect_column_values_to_be_between_mart_fraud_by_category_transaction_count__0  [RUN]
+[0m17:59:51  15 of 32 PASS dbt_expectations_expect_column_values_to_be_between_mart_fraud_by_category_transaction_count__0  [[32mPASS[0m in 0.01s]
+[0m17:59:51  16 of 32 START test dbt_expectations_expect_column_values_to_be_between_mart_fraud_by_state_fraud_rate__100__0  [RUN]
+[0m17:59:51  16 of 32 PASS dbt_expectations_expect_column_values_to_be_between_mart_fraud_by_state_fraud_rate__100__0  [[32mPASS[0m in 0.01s]
+[0m17:59:51  17 of 32 START test dbt_expectations_expect_column_values_to_be_between_mart_hourly_fraud_pattern_transaction_hour__23__0  [RUN]
+[0m17:59:51  17 of 32 PASS dbt_expectations_expect_column_values_to_be_between_mart_hourly_fraud_pattern_transaction_hour__23__0  [[32mPASS[0m in 0.01s]
+[0m17:59:51  18 of 32 START test dbt_expectations_expect_column_values_to_be_between_stg_transactions_amount__0  [RUN]
+[0m17:59:51  18 of 32 PASS dbt_expectations_expect_column_values_to_be_between_stg_transactions_amount__0  [[32mPASS[0m in 0.03s]
+[0m17:59:51  19 of 32 START test not_null_mart_daily_state_metrics_total_amount ............. [RUN]
+[0m17:59:51  19 of 32 PASS not_null_mart_daily_state_metrics_total_amount ................... [[32mPASS[0m in 0.01s]
+[0m17:59:51  20 of 32 START test not_null_mart_daily_state_metrics_transaction_count ........ [RUN]
+[0m17:59:51  20 of 32 PASS not_null_mart_daily_state_metrics_transaction_count .............. [[32mPASS[0m in 0.01s]
+[0m17:59:51  21 of 32 START test not_null_mart_daily_state_metrics_transaction_date ......... [RUN]
+[0m17:59:51  21 of 32 PASS not_null_mart_daily_state_metrics_transaction_date ............... [[32mPASS[0m in 0.01s]
+[0m17:59:51  22 of 32 START test not_null_mart_daily_state_metrics_us_state ................. [RUN]
+[0m17:59:51  22 of 32 PASS not_null_mart_daily_state_metrics_us_state ....................... [[32mPASS[0m in 0.01s]
+[0m17:59:51  23 of 32 START test not_null_mart_fraud_by_category_cat_id ..................... [RUN]
+[0m17:59:51  23 of 32 PASS not_null_mart_fraud_by_category_cat_id ........................... [[32mPASS[0m in 0.01s]
+[0m17:59:51  24 of 32 START test not_null_mart_fraud_by_category_transaction_count .......... [RUN]
+[0m17:59:51  24 of 32 PASS not_null_mart_fraud_by_category_transaction_count ................ [[32mPASS[0m in 0.01s]
+[0m17:59:51  25 of 32 START test not_null_mart_fraud_by_state_us_state ...................... [RUN]
+[0m17:59:51  25 of 32 PASS not_null_mart_fraud_by_state_us_state ............................ [[32mPASS[0m in 0.01s]
+[0m17:59:51  26 of 32 START test not_null_mart_merchant_analytics_merchant_name ............. [RUN]
+[0m17:59:51  26 of 32 PASS not_null_mart_merchant_analytics_merchant_name ................... [[32mPASS[0m in 0.01s]
+[0m17:59:51  27 of 32 START test not_null_stg_transactions_amount ........................... [RUN]
+[0m17:59:51  27 of 32 PASS not_null_stg_transactions_amount ................................. [[32mPASS[0m in 0.01s]
+[0m17:59:51  28 of 32 START test not_null_stg_transactions_target ........................... [RUN]
+[0m17:59:51  28 of 32 PASS not_null_stg_transactions_target ................................. [[32mPASS[0m in 0.01s]
+[0m17:59:51  29 of 32 START test not_null_stg_transactions_transaction_time ................. [RUN]
+[0m17:59:51  29 of 32 PASS not_null_stg_transactions_transaction_time ....................... [[32mPASS[0m in 0.01s]
+[0m17:59:51  30 of 32 START test unique_mart_fraud_by_category_cat_id ....................... [RUN]
+[0m17:59:51  30 of 32 PASS unique_mart_fraud_by_category_cat_id ............................. [[32mPASS[0m in 0.01s]
+[0m17:59:51  31 of 32 START test unique_mart_fraud_by_state_us_state ........................ [RUN]
+[0m17:59:51  31 of 32 PASS unique_mart_fraud_by_state_us_state .............................. [[32mPASS[0m in 0.01s]
+[0m17:59:51  32 of 32 START test unique_mart_merchant_analytics_merchant_name ............... [RUN]
+[0m17:59:51  32 of 32 PASS unique_mart_merchant_analytics_merchant_name ..................... [[32mPASS[0m in 0.01s]
+[0m17:59:51  
+[0m17:59:51  Finished running 32 data tests in 0 hours 0 minutes and 0.61 seconds (0.61s).
+[0m17:59:51  
+[0m17:59:51  [32mCompleted successfully[0m
+[0m17:59:51  
+[0m17:59:51  Done. PASS=32 WARN=0 ERROR=0 SKIP=0 TOTAL=32

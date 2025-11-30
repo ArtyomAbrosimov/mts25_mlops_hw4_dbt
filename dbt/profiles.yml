@@ -1,0 +1,13 @@
+dbt_transactions:
+  target: dev
+  outputs:
+    dev:
+      type: clickhouse
+      host: clickhouse
+      port: 8123
+      database: transactions_db
+      schema: transactions_db
+      user: click
+      password: click
+      threads: 1
+      verify: false

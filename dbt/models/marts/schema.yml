@@ -1,0 +1,189 @@
+version: 2
+
+models:
+  - name: mart_daily_state_metrics
+    description: "Дневные метрики по штатам"
+    columns:
+      - name: transaction_date
+        description: "Дата"
+        tests:
+          - not_null
+      - name: us_state
+        description: "Штат"
+        tests:
+          - not_null
+      - name: transaction_count
+        description: "Количество транзакций"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+      - name: total_amount
+        description: "Сумма всех транзакций"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+      - name: avg_amount
+        description: "Средний чек"
+      - name: p95_amount
+        description: "95 перцентиль суммы транзакций"
+      - name: large_transaction_count
+        description: "Количество крупных транзакций"
+      - name: large_transaction_percent
+        description: "Доля крупных транзакций"
+
+  - name: mart_fraud_by_category
+    description: "Анализ фрода по категориям"
+    tests:
+      - unique:
+          column_name: "cat_id"
+    columns:
+      - name: cat_id
+        description: "Категория"
+        tests:
+          - not_null
+      - name: transaction_count
+        description: "Общее число транзакций"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+      - name: fraud_count
+        description: "Число фродовых транзакций"
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+      - name: total_amount
+        description: "Сумма всех транзакций"
+      - name: fraud_amount
+        description: "Сумма фродовых транзакций"
+      - name: fraud_rate
+        description: "Доля фродовых транзакций"
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100
+
+  - name: mart_fraud_by_state
+    description: "Географический анализ фрода"
+    tests:
+      - unique:
+          column_name: "us_state"
+    columns:
+      - name: us_state
+        description: "Штат"
+        tests:
+          - not_null
+      - name: transaction_count
+        description: "Количество транзакций"
+      - name: fraud_count
+        description: "Количество фродовых транзакций"
+      - name: unique_customers
+        description: "Уникальные клиенты"
+      - name: unique_merchants
+        description: "Уникальные мерчанты"
+      - name: total_amount
+        description: "Сумма всех транзакций"
+      - name: fraud_amount
+        description: "Сумма фродовых транзакций"
+      - name: fraud_rate
+        description: "Доля фродовых транзакций"
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100
+
+  - name: mart_customer_risk_profile
+    description: "Профиль риска клиентов"
+    columns:
+      - name: first_name
+        description: "Имя"
+      - name: last_name
+        description: "Фамилия"
+      - name: transaction_count
+        description: "Количество транзакций"
+      - name: fraud_count
+        description: "Количество фродовых транзакций"
+      - name: total_amount
+        description: "Сумма всех транзакций"
+      - name: avg_amount
+        description: "Средний чек"
+      - name: max_amount
+        description: "Максимальная транзакция"
+      - name: fraud_rate
+        description: "Доля фродовых транзакций"
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100
+      - name: risk_segment
+        description: "Уровень риска"
+        tests:
+          - accepted_values:
+              values: [ 'HIGH', 'MEDIUM', 'LOW' ]
+
+  - name: mart_hourly_fraud_pattern
+    description: "Временные паттерны фрода"
+    columns:
+      - name: day_name
+        description: "День недели"
+        tests:
+          - accepted_values:
+              values: [ 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ]
+      - name: transaction_hour
+        description: "Час"
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 23
+      - name: total_transactions
+        description: "Количество транзакций"
+      - name: fraud_transactions
+        description: "Количество фродовых транзакций"
+      - name: total_amount
+        description: "Сумма всех транзакций"
+      - name: fraud_amount
+        description: "Сумма фродовых транзакций"
+      - name: fraud_rate
+        description: "Доля фродовых транзакций"
+      - name: risk_level
+        description: "Уровень риска"
+        tests:
+          - accepted_values:
+              values: [ 'HIGH_RISK', 'NORMAL' ]
+
+  - name: mart_merchant_analytics
+    description: "Аналитика по мерчантам"
+    columns:
+      - name: merchant_name
+        description: "Мерчант"
+        tests:
+          - not_null
+          - unique
+      - name: transaction_count
+        description: "Количество транзакций"
+      - name: fraud_count
+        description: "Количество фродовых транзакций"
+      - name: total_amount
+        description: "Сумма всех транзакций"
+      - name: avg_transaction_amount
+        description: "Средний чек"
+      - name: unique_customers
+        description: "Количество уникальных клиентов"
+      - name: unique_categories
+        description: "Количество уникальных категорий"
+      - name: fraud_rate
+        description: "Доля фродовых транзакций"
+      - name: revenue_per_transaction
+        description: "Выручка на одну транзакцию"
+      - name: risk_flag
+        description: "Уровень риска"
+        tests:
+          - accepted_values:
+              values: [ 'HIGH_RISK', 'MEDIUM_RISK', 'LOW_RISK' ]
+      - name: suspicious_flag
+        description: "Флаг подозрительности"
+        tests:
+          - accepted_values:
+              values: [ 'SUSPICIOUS', 'NORMAL' ]

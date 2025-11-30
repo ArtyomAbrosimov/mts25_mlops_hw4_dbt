@@ -1,0 +1,47 @@
+version: 2
+
+sources:
+  - name: transactions_db
+    description: "База данных транзакций"
+    database: transactions_db
+    schema: transactions_db
+    tables:
+      - name: transactions
+        description: "Сырая таблица транзакций"
+        columns:
+          - name: transaction_time
+            description: "Время транзакции"
+          - name: merch
+            description: "Мерчант"
+          - name: cat_id
+            description: "Категория (14 значений)"
+          - name: amount
+            description: "Сумма"
+          - name: name_1
+            description: "Имя клиента"
+          - name: name_2
+            description: "Фамилия клиента"
+          - name: gender
+            description: "Пол (M/F)"
+          - name: street
+            description: "Улица"
+          - name: one_city
+            description: "Город"
+          - name: us_state
+            description: "Штат США (50 штатов)"
+          - name: post_code
+            description: "Почтовый индекс"
+          - name: lat
+            description: "Широта клиента"
+          - name: lon
+            description: "Долгота клиента"
+          - name: population_city
+            description: "Население города"
+          - name: jobs
+            description: "Работа"
+          - name: merchant_lat
+            description: "Широта мерчанта"
+          - name: merchant_lon
+            description: "Долгота мерчанта"
+          - name: target
+            description: "Признак фрода (0/1)"
